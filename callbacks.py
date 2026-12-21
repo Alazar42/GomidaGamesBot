@@ -1,10 +1,10 @@
 # callbacks.py
-from telegram import Update, KeyboardButton, ReplyKeyboardMarkup, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
+from telegram import Update, KeyboardButton, ReplyKeyboardMarkup, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import CallbackContext
 from docs import TERMS_AND_SERVICES
 from games import games
 from urllib.parse import quote
-from buttons import unlocked_menu_markup, initial_menu_markup, regular_menu_markup
+from buttons import game_play_markup, unlocked_menu_markup, initial_menu_markup, regular_menu_markup
 from api_client import update_user, create_user, get_leaderboard
 import html
 import re
@@ -324,15 +324,12 @@ from commands import send_registration_notification
 
 
 async def send_games_cards(message, context: CallbackContext):
-    # Pop any invite ref captured by /start ref_<inviter_id>. We forward it as a
-    # ?startapp= query param on the game URL so Unity's WebGL bridge can read it.
     invite_ref = context.user_data.pop("invite_ref", None)
-    user_id = message.from_user.id  # Telegram user ID
+    bot_info = await context.bot.get_me()
 
     for game in games:
         title = game.get("title") or game["name"]
         description = game.get("description") or "Play now inside Telegram."
-        button_text = game.get("button_text") or f"Play {game['name']}"
         thumbnail_url = (game.get("thumbnail_url") or "").strip()
         caption = (
             f"<b>{html.escape(title)}</b>\n"
@@ -340,21 +337,9 @@ async def send_games_cards(message, context: CallbackContext):
             "Tap the button below to launch the game."
         )
 
-        game_url = game["url"]
-
-        # Add startapp parameter if invite_ref exists
-        if invite_ref:
-            separator = "&" if "?" in game_url else "?"
-            game_url = f"{game_url}{separator}startapp={quote(invite_ref)}"
-
-        # If the game is matchafrica, add tg_user_id parameter
-        if game.get("short_name") == "matchafrica":
-            separator = "&" if "?" in game_url else "?"
-            game_url = f"{game_url}{separator}tg_user_id={user_id}"
-
-        keyboard = InlineKeyboardMarkup([
-            [InlineKeyboardButton(button_text, web_app=WebAppInfo(url=game_url))]
-        ])
+        keyboard = game_play_markup(
+            game, bot_info, invite_ref=invite_ref, telegram_user_id=message.from_user.id
+        )
 
         if thumbnail_url:
             try:

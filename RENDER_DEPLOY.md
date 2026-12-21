@@ -13,3 +13,7 @@ For local polling, run `python main.py` outside Render without `WEBHOOK_URL` or 
 The free web instance can sleep after inactivity, so Telegram requests may be delayed while it wakes. For an always-running polling bot, use a Render Background Worker instead of a Web Service.
 
 If the bot token appeared in logs or screenshots, revoke it through BotFather, set the replacement in Render's Environment page and your local `.env`, then redeploy. Do not commit `.env`.
+
+## Main Mini App
+
+Enable the bot?s Main Mini App in BotFather with `https://gomida-hub-nine.vercel.app/` as its URL. Once enabled, new game cards and invite cards use full-height Telegram links to the selected game.
