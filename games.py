@@ -2,6 +2,15 @@
 
 games = [
     {
+        "name": "MatchAfrica",
+        "title": "MatchAfrica",
+        "description": "Explore Africa through flags, maps, and traditional attire in a colourful matching adventure with 90 levels and 450 questions.",
+        "short_name": "matchafrica_hub",
+        "url": "https://matchafrica.vercel.app/",
+        "button_text": "Play MatchAfrica",
+        "thumbnail_url": "https://fjsjldxwcycnthjkrntc.supabase.co/storage/v1/object/public/gomida-media/sea-glass/live-games/95c7d6eaf02b57-matchafrica.jpg"
+    },
+    {
         "name": "Games for Governance",
         "title": "Games for Governance",
         "description": "Explore Ethiopia’s startup proclamation through trivia on eligibility, incentives, regulation, and governance.",
@@ -9,6 +18,33 @@ games = [
         "url": "https://trivia-game-gray-nine.vercel.app/",
         "button_text": "Play Games for Governance",
         "thumbnail_url": "https://fjsjldxwcycnthjkrntc.supabase.co/storage/v1/object/public/gomida-media/sea-glass/live-games/03fd548093b912-games-for-governance.jpg"
+    },
+    {
+        "name": "Penalty Shootout",
+        "title": "Penalty Shootout",
+        "description": "Take your shot from the penalty spot and try to beat the goalkeeper.",
+        "short_name": "matchafrica",
+        "url": "https://penality-new-link-3rdlink.vercel.app/",
+        "button_text": "Play Penalty Shootout",
+        "thumbnail_url": "https://fjsjldxwcycnthjkrntc.supabase.co/storage/v1/object/public/gomida-media/sea-glass/live-games/a057adcebdf3a9-penalty-shootout.jpg"
+    },
+    {
+        "name": "PawaPay Game",
+        "title": "PawaPay Game",
+        "description": "Switch lanes, dodge obstacles, and collect rewards in an Ethiopian runner, or try the tap game.",
+        "short_name": "pawapay_game",
+        "url": "https://pawa-pay-game.vercel.app/home",
+        "button_text": "Play PawaPay Game",
+        "thumbnail_url": "https://fjsjldxwcycnthjkrntc.supabase.co/storage/v1/object/public/gomida-media/sea-glass/live-games/9e1ea704a70599-pawapay-game.jpg"
+    },
+    {
+        "name": "Security Filter",
+        "title": "Security Filter",
+        "description": "Choose the safe steps in a produce packhouse, from clean handling and cold storage to batch traceability.",
+        "short_name": "Filtergame",
+        "url": "https://atdf-filter-game.vercel.app/",
+        "button_text": "Play Security Filter",
+        "thumbnail_url": "https://fjsjldxwcycnthjkrntc.supabase.co/storage/v1/object/public/gomida-media/sea-glass/live-games/b78a9942b73db9-security-filter.jpg"
     },
     {
         "name": "Run the Shift",
@@ -36,24 +72,6 @@ games = [
         "url": "https://audit-detective.vercel.app/",
         "button_text": "Play Audit Detective",
         "thumbnail_url": "https://fjsjldxwcycnthjkrntc.supabase.co/storage/v1/object/public/gomida-media/sea-glass/live-games/cbafa41678d3cf-audit-detective.jpg"
-    },
-    {
-        "name": "Security Filter",
-        "title": "Security Filter",
-        "description": "Choose the safe steps in a produce packhouse, from clean handling and cold storage to batch traceability.",
-        "short_name": "Filtergame",
-        "url": "https://atdf-filter-game.vercel.app/",
-        "button_text": "Play Security Filter",
-        "thumbnail_url": "https://fjsjldxwcycnthjkrntc.supabase.co/storage/v1/object/public/gomida-media/sea-glass/live-games/b78a9942b73db9-security-filter.jpg"
-    },
-    {
-        "name": "MatchAfrica",
-        "title": "MatchAfrica",
-        "description": "Explore Africa through flags, maps, and traditional attire in a colourful matching adventure with 90 levels and 450 questions.",
-        "short_name": "matchafrica_hub",
-        "url": "https://matchafrica.vercel.app/",
-        "button_text": "Play MatchAfrica",
-        "thumbnail_url": "https://fjsjldxwcycnthjkrntc.supabase.co/storage/v1/object/public/gomida-media/sea-glass/live-games/95c7d6eaf02b57-matchafrica.jpg"
     },
     {
         "name": "Build the Bus",
@@ -101,15 +119,6 @@ games = [
         "thumbnail_url": "https://fjsjldxwcycnthjkrntc.supabase.co/storage/v1/object/public/gomida-media/sea-glass/live-games/9e7a9d3e93542f-horticulture-trivia.jpg"
     },
     {
-        "name": "PawaPay Game",
-        "title": "PawaPay Game",
-        "description": "Switch lanes, dodge obstacles, and collect rewards in an Ethiopian runner, or try the tap game.",
-        "short_name": "pawapay_game",
-        "url": "https://pawa-pay-game.vercel.app/home",
-        "button_text": "Play PawaPay Game",
-        "thumbnail_url": "https://fjsjldxwcycnthjkrntc.supabase.co/storage/v1/object/public/gomida-media/sea-glass/live-games/9e1ea704a70599-pawapay-game.jpg"
-    },
-    {
         "name": "Safety Game",
         "title": "Safety Game",
         "description": "Test your workplace safety knowledge. This game requires a Telegram launch.",
@@ -117,14 +126,5 @@ games = [
         "url": "https://climategame-t1.vercel.app/",
         "button_text": "Play Safety Game",
         "thumbnail_url": "https://fjsjldxwcycnthjkrntc.supabase.co/storage/v1/object/public/gomida-media/sea-glass/live-games/20018cf215c278-safety-game.jpg"
-    },
-    {
-        "name": "Penalty Shootout",
-        "title": "Penalty Shootout",
-        "description": "Take your shot from the penalty spot and try to beat the goalkeeper.",
-        "short_name": "matchafrica",
-        "url": "https://penality-new-link-3rdlink.vercel.app/",
-        "button_text": "Play Penalty Shootout",
-        "thumbnail_url": "https://fjsjldxwcycnthjkrntc.supabase.co/storage/v1/object/public/gomida-media/sea-glass/live-games/a057adcebdf3a9-penalty-shootout.jpg"
     }
 ]
