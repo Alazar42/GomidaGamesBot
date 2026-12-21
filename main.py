@@ -75,6 +75,7 @@ async def home():
     return {
         "service": "Gomida Games Telegram Bot",
         "status": "running",
+        "revision": (os.getenv("RENDER_GIT_COMMIT") or os.getenv("VERCEL_GIT_COMMIT_SHA") or "")[:12] or None,
         "environment": os.getenv("ENVIRONMENT", "development"),
         "webhook": os.getenv("WEBHOOK_URL"),
         "bot_token": bool(os.getenv("BOT_TOKEN")),
