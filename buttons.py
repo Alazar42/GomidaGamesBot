@@ -1,15 +1,38 @@
 # buttons.py
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+
+import httpx
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, KeyboardButton, ReplyKeyboardMarkup, WebAppInfo
 
 
-def game_play_markup(game, bot_info, *, invite_ref=None, telegram_user_id=None):
+HUB_URL = "https://gomida-hub-nine.vercel.app"
+
+
+async def main_mini_app_username(bot):
+    profile = await bot.get_me()
+    if not profile.has_main_web_app:
+        return None
+
+    # During a rollout the new links are usable only after the Hub serves the game redirect.
+    try:
+        async with httpx.AsyncClient(timeout=4.0) as client:
+            response = await client.get(HUB_URL + "/?tgWebAppStartParam=play_matchafrica")
+    except httpx.RequestError:
+        return None
+
+    destination = urljoin(HUB_URL, response.headers.get("location", ""))
+    if response.status_code == 307 and destination == HUB_URL + "/play/gomida-house/matchafrica?play=1":
+        return profile.username
+    return None
+
+
+def game_play_markup(game, main_app_username, *, invite_ref=None, telegram_user_id=None):
     button_text = game.get("button_text") or f"Play {game['name']}"
-    if bot_info.has_main_web_app:
+    if main_app_username:
         start_param = game["start_param"]
         if invite_ref:
             start_param = f"{start_param}__{invite_ref}"
-        link = f"https://t.me/{bot_info.username}?{urlencode({'startapp': start_param})}"
+        link = f"https://t.me/{main_app_username}?{urlencode({'startapp': start_param})}"
         button = InlineKeyboardButton(button_text, url=link)
     else:
         parts = urlsplit(game["url"])
@@ -22,7 +45,7 @@ def game_play_markup(game, bot_info, *, invite_ref=None, telegram_user_id=None):
         button = InlineKeyboardButton(button_text, web_app=WebAppInfo(url=link))
     return InlineKeyboardMarkup([[button]])
 
-hub_button = KeyboardButton("Hub", web_app=WebAppInfo(url="https://gomida-hub-nine.vercel.app/"))
+hub_button = KeyboardButton("Hub", web_app=WebAppInfo(url=HUB_URL + "/"))
 
 # Regular menu (without contact request) - for users who haven't shared contact
 regular_menu_keyboard = [

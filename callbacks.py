@@ -4,7 +4,7 @@ from telegram.ext import CallbackContext
 from docs import TERMS_AND_SERVICES
 from games import games
 from urllib.parse import quote
-from buttons import game_play_markup, unlocked_menu_markup, initial_menu_markup, regular_menu_markup
+from buttons import game_play_markup, main_mini_app_username, unlocked_menu_markup, initial_menu_markup, regular_menu_markup
 from api_client import update_user, create_user, get_leaderboard
 import html
 import re
@@ -325,7 +325,7 @@ from commands import send_registration_notification
 
 async def send_games_cards(message, context: CallbackContext):
     invite_ref = context.user_data.pop("invite_ref", None)
-    bot_info = await context.bot.get_me()
+    main_app_username = await main_mini_app_username(context.bot)
 
     for game in games:
         title = game.get("title") or game["name"]
@@ -338,7 +338,7 @@ async def send_games_cards(message, context: CallbackContext):
         )
 
         keyboard = game_play_markup(
-            game, bot_info, invite_ref=invite_ref, telegram_user_id=message.from_user.id
+            game, main_app_username, invite_ref=invite_ref, telegram_user_id=message.from_user.id
         )
 
         if thumbnail_url:

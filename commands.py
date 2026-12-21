@@ -2,7 +2,7 @@
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ContextTypes, CallbackContext, ConversationHandler
 from typing import Optional
-from buttons import game_play_markup, regular_menu_markup, unlocked_menu_markup, initial_menu_markup
+from buttons import game_play_markup, main_mini_app_username, regular_menu_markup, unlocked_menu_markup, initial_menu_markup
 from api_client import create_user, get_user_by_tg_id, update_user
 from games import games
 from functools import wraps
@@ -212,7 +212,7 @@ async def start(update: Update, context: CallbackContext) -> None:
 
     if invite_ref:
         try:
-            bot_info = await context.bot.get_me()
+            main_app_username = await main_mini_app_username(context.bot)
             for game in games:
                 title = game.get("title") or game["name"]
                 description = game.get("description") or "Play now inside Telegram."
@@ -223,7 +223,7 @@ async def start(update: Update, context: CallbackContext) -> None:
                     "Tap the button below to launch the game and credit your inviter."
                 )
                 keyboard = game_play_markup(
-                    game, bot_info, invite_ref=invite_ref, telegram_user_id=user.id
+                    game, main_app_username, invite_ref=invite_ref, telegram_user_id=user.id
                 )
                 await update.message.reply_html(caption, reply_markup=keyboard)
         except Exception as e:

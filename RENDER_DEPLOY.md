@@ -16,4 +16,4 @@ If the bot token appeared in logs or screenshots, revoke it through BotFather, s
 
 ## Main Mini App
 
-Enable the bot?s Main Mini App in BotFather with `https://gomida-hub-nine.vercel.app/` as its URL. Once enabled, new game cards and invite cards use full-height Telegram links to the selected game.
+Enable the bot?s Main Mini App in BotFather with `https://gomida-hub-nine.vercel.app/` as its URL. Once enabled and the Hub game redirect is live, new game and invite cards use full-height Telegram links to the selected game.
