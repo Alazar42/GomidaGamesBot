@@ -26,7 +26,7 @@ games = [
         "title": "Penalty Shootout",
         "description": "Take your shot from the penalty spot and try to beat the goalkeeper.",
         "short_name": "matchafrica",
-        "url": "https://penality-new-link-3rdlink.vercel.app/",
+        "url": "https://penalityshootoutweb.vercel.app/",
         "start_param": "play_penalty-shootout",
         "button_text": "Play Penalty Shootout",
         "thumbnail_url": "https://fjsjldxwcycnthjkrntc.supabase.co/storage/v1/object/public/gomida-media/sea-glass/live-games/a057adcebdf3a9-penalty-shootout.jpg"
